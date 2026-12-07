@@ -205,6 +205,8 @@ export const workItems: { category: string; label: string; src?: string; alt?: s
   { category: 'Weddings', label: 'Mehendi lounge', src: '/media/work/wedding-mehendi-lounge.jpg', alt: 'Colourful mehendi lounge with a pink floral backdrop' },
   { category: 'Concerts', label: 'Comedy show', src: '/media/work/comedy-show.jpg', alt: 'Comedian performing on a lit stage for a seated audience' },
   { category: 'Weddings', label: 'Wedding shoot', src: '/media/work/wedding-photography.jpg', alt: 'Photographer at work in a red and white decorated wedding venue' },
+  { category: 'Concerts', label: "Children's Day live band", src: '/media/childrens-day/band-stage.jpg', alt: "Talash Band performing at the Children's Day celebration" },
+  { category: 'Galas', label: "Children's Day full house", src: '/media/childrens-day/auditorium.jpg', alt: "Students filling Shrijoni Auditorium for Children's Day" },
   { category: 'Galas', label: 'Birthday magic show', src: '/media/birthday/magician.jpg', alt: 'Magician performing at a jungle-themed birthday' },
   { category: 'Galas', label: 'Birthday cake', src: '/media/birthday/cake.jpg', alt: 'Flower-decorated birthday cake' },
 ]
@@ -223,13 +225,68 @@ export type RecentWork = {
   delivered: string[]
   moments: Clip[]
   photos: { src: string; alt: string; tall?: boolean }[]
-  crew: { src: string; alt: string }
+  sidePhoto: { src: string; alt: string; caption: string }
+  /** LeadLine's credited role, shown as a badge, e.g. "Event Partner" */
+  role?: string
+  stats?: { value: string; label: string }[]
+  cta: { title: string; text: string }
   whatsappText: string
 }
 
 const B = '/media/birthday'
+const C = '/media/childrens-day'
 
 export const recentWorks: RecentWork[] = [
+  {
+    slug: 'childrens-day-durgapur',
+    title: "Durgapur's Biggest Children's Day Celebration",
+    kicker: "Recent work · Children's Day · Shrijoni Auditorium, Durgapur",
+    role: 'Event Partner',
+    tags: ['Event Partner', "Children's Day", 'Nearly 2,000 students'],
+    summary:
+      "LeadLine Production was the Event Partner for Durgapur's biggest Children's Day celebration, as nearly 2,000 students filled Shrijoni Auditorium. As partner, we delivered the lamp-lighting opening, the opening dance, a live set by Talash Band, the stage and LED screen, and 1,200 food packets within 2 days.",
+    cover: `${C}/cover.jpg`,
+    coverAlt: "Guests lighting the ceremonial lamp on stage to open the Children's Day celebration",
+    highlight: {
+      src: `${C}/reel.mp4`,
+      poster: `${C}/reel-poster.jpg`,
+      title: 'The full reel',
+      caption: "Children's Day celebration highlight reel",
+      heading: 'The whole day in two minutes.',
+      text: 'From the lamp lighting to a hall full of phone lights, watch how the day came together. Turn the sound on.',
+    },
+    stats: [
+      { value: '2,000', label: 'students' },
+      { value: '1,200', label: 'food packets' },
+      { value: '2', label: 'days to deliver' },
+    ],
+    delivered: [
+      'Opening ceremony with lamp lighting',
+      'Stage, lighting and LED screen',
+      'Opening dance performance',
+      'Live performance by Talash Band',
+      'Seating and hosting for nearly 2,000 students',
+      '1,200 food packets delivered within 2 days',
+    ],
+    moments: [
+      { src: `${C}/opening.mp4`, poster: `${C}/opening-poster.jpg`, title: 'The opening', caption: 'Lighting the lamp to begin the day' },
+      { src: `${C}/dance.mp4`, poster: `${C}/dance-poster.jpg`, title: 'The dance', caption: 'The opening dance performance' },
+      { src: `${C}/band.mp4`, poster: `${C}/band-poster.jpg`, title: 'Talash Band', caption: 'The live set that lit up the crowd' },
+      { src: `${C}/crowd.mp4`, poster: `${C}/crowd-poster.jpg`, title: 'The crowd', caption: '100% crowd involvement' },
+      { src: `${C}/food.mp4`, poster: `${C}/food-poster.jpg`, title: 'The food drive', caption: '1,200 food packets, packed in 2 days' },
+    ],
+    photos: [
+      { src: `${C}/cover.jpg`, alt: 'Guests lighting the ceremonial lamp on stage', tall: true },
+      { src: `${C}/band-stage.jpg`, alt: 'Talash Band on stage beside the LED screen', tall: true },
+      { src: `${C}/auditorium.jpg`, alt: 'Students filling the seats of Shrijoni Auditorium', tall: true },
+      { src: `${C}/audience.jpg`, alt: 'Students and teachers in the audience', tall: true },
+      { src: `${C}/stage-led.jpg`, alt: 'The stage and LED screen during the show', tall: true },
+      { src: `${C}/food-packets.jpg`, alt: 'Food packets ready for the students', tall: true },
+    ],
+    sidePhoto: { src: `${C}/shrijoni-auditorium.jpg`, alt: 'Front of Shrijoni Auditorium in Durgapur', caption: 'The venue: Shrijoni Auditorium, Durgapur' },
+    cta: { title: 'Your event next?', text: 'School celebrations, community days and large audiences. Tell us your ask.' },
+    whatsappText: "Hi LeadLine Production! I saw your work as Event Partner for the Children's Day celebration. I'd like to talk about an event for a school or community.",
+  },
   {
     slug: 'jungle-safari-birthday',
     title: 'Jungle Safari 5th Birthday',
@@ -270,7 +327,8 @@ export const recentWorks: RecentWork[] = [
       { src: `${B}/setup.jpg`, alt: 'Crew member checking the stage setup before guests arrive', tall: true },
       { src: `${B}/cover.jpg`, alt: 'Subhodip Ganguly at the custom jungle backdrop with balloon arches' },
     ],
-    crew: { src: `${B}/crew.jpg`, alt: 'The LeadLine Production crew standing in front of the birthday backdrop' },
+    sidePhoto: { src: `${B}/crew.jpg`, alt: 'The LeadLine Production crew standing in front of the birthday backdrop', caption: 'The crew behind the show' },
+    cta: { title: 'Your celebration next?', text: 'Birthdays, milestones and family celebrations. Tell us your ask.' },
     whatsappText: "Hi LeadLine Production! I saw the Jungle Safari birthday on your website. I'd like to plan a birthday party.",
   },
 ]
