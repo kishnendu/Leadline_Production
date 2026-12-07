@@ -6,7 +6,7 @@ import { LightingDesk } from '../components/LightingDesk'
 import { PassWall, ServiceGallery, VideoPlayer } from '../components/Showcase'
 import { StageLink } from '../components/Transition'
 import { contact, crewCredits, cues, recentWorks, services, whatsappUrl, workItems } from '../data'
-import { RecentHighlight, UpcomingEvents } from './WorkCase'
+import { MoreWork, RecentHighlight, UpcomingEvents } from './WorkCase'
 import { useReveal } from '../lib/motion'
 
 export function About() {
@@ -244,6 +244,7 @@ export function Work() {
     <div ref={root}>
       <PageHero eyebrow="Now showing" title="Our work." intro="A look at the stages we've built and the rooms we've filled." />
       <RecentHighlight work={recentWorks[0]} compact />
+      <MoreWork />
       <UpcomingEvents />
       <section className="section">
         <div className="wrap">

@@ -6,7 +6,61 @@ import { StageLink } from '../components/Transition'
 import { recentWorks, upcoming, whatsappUrl, type RecentWork } from '../data'
 import { useReveal } from '../lib/motion'
 
-/** The magic-show style highlight, reused on the home page and the Our Work page. */
+function RoleBadge({ role }: { role?: string }) {
+  if (!role) return null
+  return (
+    <p className="role-badge">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+        <path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z" fill="currentColor" fillOpacity="0.25" />
+      </svg>
+      <span className="mono">LeadLine Production · {role}</span>
+    </p>
+  )
+}
+
+function Stats({ stats }: { stats?: RecentWork['stats'] }) {
+  if (!stats?.length) return null
+  return (
+    <dl className="work-stats">
+      {stats.map((stat) => (
+        <div key={stat.label}>
+          <dt className="mono">{stat.label}</dt>
+          <dd className="display">{stat.value}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+/** Cards for the other recent case studies, so older ones stay reachable. */
+export function MoreWork({ exclude }: { exclude?: string }) {
+  const others = recentWorks.filter((work, i) => (exclude ? work.slug !== exclude : i > 0))
+  if (!others.length) return null
+  return (
+    <section className="section more-work">
+      <div className="wrap">
+        <div data-reveal>
+          <Eyebrow>More recent work</Eyebrow>
+          <h2 className="display sub-title">Earlier this season.</h2>
+        </div>
+        <div className="more-work-grid">
+          {others.map((work) => (
+            <StageLink to={`/work/${work.slug}`} className="more-work-card" key={work.slug} data-reveal>
+              <img src={work.cover} alt={work.coverAlt} loading="lazy" decoding="async" />
+              <span className="more-work-cap">
+                <span className="mono">{work.kicker.replace('Recent work · ', '')}</span>
+                <strong className="display">{work.title}</strong>
+                <span className="mono more-work-link">See the full story →</span>
+              </span>
+            </StageLink>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/** The latest event's highlight, reused on the home page and the Our Work page. */
 export function RecentHighlight({ work, compact = false }: { work: RecentWork; compact?: boolean }) {
   return (
     <section className={`recent ${compact ? 'recent--compact' : ''}`}>
@@ -15,7 +69,9 @@ export function RecentHighlight({ work, compact = false }: { work: RecentWork; c
         <div className="recent-copy" data-reveal>
           <p className="eyebrow mono recent-flag"><span className="recent-dot" />Just wrapped</p>
           <h2 className="display section-title recent-title">{work.title}</h2>
+          <RoleBadge role={work.role} />
           <p className="lede">{compact ? work.summary : work.highlight.text}</p>
+          <Stats stats={work.stats} />
           <ul className="recent-tags">
             {work.tags.map((tag) => <li className="mono" key={tag}>{tag}</li>)}
           </ul>
@@ -81,7 +137,9 @@ export function WorkCase() {
           <StageLink to="/work" className="mono case-back">← All work</StageLink>
           <Eyebrow>{work.kicker}</Eyebrow>
           <h1 className="display page-title">{work.title}</h1>
+          <RoleBadge role={work.role} />
           <p className="lede">{work.summary}</p>
+          <Stats stats={work.stats} />
           <ul className="recent-tags">
             {work.tags.map((tag) => <li className="mono" key={tag}>{tag}</li>)}
           </ul>
@@ -106,7 +164,7 @@ export function WorkCase() {
         <div className="wrap two-col case-delivered">
           <div data-reveal>
             <Eyebrow>Run of show</Eyebrow>
-            <h2 className="display sub-title">What we delivered.</h2>
+            <h2 className="display sub-title">{work.role ? `What we delivered as ${work.role}.` : 'What we delivered.'}</h2>
             <ol className="delivered-list">
               {work.delivered.map((item, i) => (
                 <li key={item}><span className="mono">Cue {String(i + 1).padStart(2, '0')}</span>{item}</li>
@@ -114,8 +172,8 @@ export function WorkCase() {
             </ol>
           </div>
           <figure className="award-photo case-crew" data-reveal>
-            <img src={work.crew.src} alt={work.crew.alt} loading="lazy" />
-            <figcaption className="mono">The crew behind the show</figcaption>
+            <img src={work.sidePhoto.src} alt={work.sidePhoto.alt} loading="lazy" />
+            <figcaption className="mono">{work.sidePhoto.caption}</figcaption>
           </figure>
         </div>
       </section>
@@ -154,8 +212,9 @@ export function WorkCase() {
       </section>
 
       <UpcomingEvents />
+      <MoreWork exclude={work.slug} />
 
-      <FinalCta title="Your celebration next?" text="Birthdays, milestones and family celebrations. Tell us your ask." />
+      <FinalCta title={work.cta.title} text={work.cta.text} />
     </div>
   )
 }
